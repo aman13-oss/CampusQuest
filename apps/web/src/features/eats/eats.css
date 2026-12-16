@@ -1,0 +1,14 @@
+@keyframes eats-slide-in {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .eats-detail-sheet[open] {
+    animation: eats-slide-in 220ms ease-out;
+  }
+}

@@ -1,30 +1,39 @@
-import samosa from '../../../../../assets/sprites/jhalwa-samosa.png';
+import './eats.css';
+import { useState } from 'react';
 import maggi from '../../../../../assets/sprites/maggi-bowl.png';
-import canteen from '../../../../../assets/sprites/night-canteen.png';
 import CampusBanner from '../../components/CampusBanner';
-import RetroCard from '../../components/RetroCard';
+import { mockPlaces, type Place } from '../../lib/mockPlaces';
+import PlaceCard from './PlaceCard';
+import PlaceDetailSheet from './PlaceDetailSheet';
 
 export default function EatsPage() {
+  const [selectedPlace, setSelectedPlace] = useState<Place | null>(null);
+
   return (
-    <section>
+    <section className="min-w-0">
       <CampusBanner icon={maggi} title="Campus & Jhalwa Eats">
-        Grab a quick samosa between lectures or meet friends for chai after class.
+        Discover food, study spots and everyday essentials around campus.
       </CampusBanner>
-      <div className="grid gap-5 sm:grid-cols-2">
-        <RetroCard as="article">
-          <div className="mb-4 flex items-center justify-between gap-2">
-            <img className="sprite w-14" src={canteen} alt="" />
-            <span className="badge text-open-green">Open late</span>
-          </div>
-          <h3>Night Canteen</h3>
-          <p className="mt-2 text-muted">On campus, for those late-night Maggi runs.</p>
-        </RetroCard>
-        <RetroCard as="article">
-          <img className="sprite mb-4 w-14" src={samosa} alt="" />
-          <h3>Jhalwa Food Lane</h3>
-          <p className="mt-2 text-muted">Budget snacks about five minutes away on foot.</p>
-        </RetroCard>
+
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+        <h2>Explore Places</h2>
+
+        <span className="badge text-muted">{mockPlaces.length} places</span>
       </div>
+
+      <p className="mb-5 text-sm text-muted">
+        Local preview using sample prices and opening hours.
+      </p>
+
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {mockPlaces.map((place) => (
+          <PlaceCard key={place.slug} place={place} onSelect={setSelectedPlace} />
+        ))}
+      </div>
+
+      {selectedPlace && (
+        <PlaceDetailSheet place={selectedPlace} onClose={() => setSelectedPlace(null)} />
+      )}
     </section>
   );
 }
